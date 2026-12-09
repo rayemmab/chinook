@@ -44,6 +44,7 @@ class Track(Base):
     name: Mapped[str] = mapped_column(String(200))
     album_id: Mapped[int | None] = mapped_column(ForeignKey("albums.album_id"))
     genre_id: Mapped[int | None] = mapped_column(ForeignKey("genres.genre_id"))
+    
     # le compositeur est parfois vide dans le csv, je l'autorise donc à null
     composer: Mapped[str | None] = mapped_column(String(220))
     milliseconds: Mapped[int] = mapped_column(Integer)
@@ -51,6 +52,7 @@ class Track(Base):
 
     album: Mapped["Album"] = relationship(back_populates="tracks")
     genre: Mapped["Genre"] = relationship(back_populates="tracks")
+    
     # je passe par la table d'association playlist_track
     playlists: Mapped[list["Playlist"]] = relationship(
         secondary="playlist_track", back_populates="tracks"

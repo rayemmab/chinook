@@ -35,6 +35,7 @@ def q4_morceaux_par_genre(session: Session) -> list:
     nb_morceaux = func.count(Track.track_id).label("nb_morceaux")
     requete = (
         select(Genre.name, nb_morceaux)
+        
         # outerjoin pour garder aussi un genre qui n'aurait aucun morceau
         .outerjoin(Genre.tracks)
         .group_by(Genre.genre_id)
