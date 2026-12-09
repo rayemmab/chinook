@@ -6,7 +6,7 @@ from sqlalchemy.orm import sessionmaker, Session
 
 from models import Base, Artist, Album, Genre, Track, Playlist, PlaylistTrack, InvoiceLine
 
-# je calcule les chemins à partir de ce fichier pour pouvoir lancer le script de n'importe où
+# calcule des chemins à partir de ce fichier pour pouvoir lancer le script de n'importe où
 DOSSIER_PROJET = Path(__file__).parent
 DOSSIER_DATA = DOSSIER_PROJET / "data"
 FICHIER_DB = DOSSIER_PROJET / "chinook.db"
@@ -14,7 +14,7 @@ FICHIER_DB = DOSSIER_PROJET / "chinook.db"
 engine = create_engine(f"sqlite:///{FICHIER_DB}")
 SessionLocal = sessionmaker(bind=engine)
 
-# l'ordre compte : je charge les parents avant les enfants à cause des clés étrangères
+# je charge les parents avant les enfants à cause des clés étrangères
 FICHIERS_CSV = [
     ("artists.csv", Artist),
     ("albums.csv", Album),
@@ -27,7 +27,7 @@ FICHIERS_CSV = [
 
 
 def convertir_ligne(ligne: dict, modele) -> dict:
-    """je convertis chaque valeur texte du csv dans le type python attendu par la colonne"""
+    # je convertis chaque valeur texte du csv
     resultat = {}
     for colonne in modele.__table__.columns:
         valeur = ligne[colonne.name]
@@ -40,7 +40,7 @@ def convertir_ligne(ligne: dict, modele) -> dict:
 
 
 def charger_donnees(session: Session) -> None:
-    """je lis chaque csv et j'insère ses lignes dans la table correspondante"""
+    # je lis chaque csv et j'insère ses lignes dans la table correspondante
     for nom_fichier, modele in FICHIERS_CSV:
         # utf-8-sig retire un éventuel bom en début de fichier
         with open(DOSSIER_DATA / nom_fichier, encoding="utf-8-sig", newline="") as f:
@@ -50,7 +50,7 @@ def charger_donnees(session: Session) -> None:
 
 
 def initialiser_base() -> None:
-    """je crée les tables puis je les remplis, seulement si la base est encore vide"""
+    # je crée etrmplis les tables
     Base.metadata.create_all(engine)
     with SessionLocal() as session:
         deja_rempli = session.scalar(select(func.count()).select_from(Artist))

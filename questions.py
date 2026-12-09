@@ -8,19 +8,19 @@ MS_PAR_MINUTE = 60000.0
 
 
 def q1_artistes_alphabetique(session: Session) -> list[Artist]:
-    """je récupère tous les artistes triés par nom"""
+    #je récupère tous les artistes triés par nom#
     requete = select(Artist).order_by(Artist.name)
     return list(session.scalars(requete))
 
 
 def q2_artistes_commencant_par_a(session: Session) -> list[Artist]:
-    """je filtre les artistes dont le nom commence par « a »"""
+    #je filtre les artistes dont le nom commence par « a »#
     requete = select(Artist).where(Artist.name.startswith("A")).order_by(Artist.name)
     return list(session.scalars(requete))
 
 
 def q3_morceaux_les_plus_longs(session: Session) -> list:
-    """je trie les morceaux par durée décroissante et je garde les 10 premiers"""
+    #je trie les morceaux par durée décroissante et je garde les 10 premiers#
     minutes = func.round(Track.milliseconds / MS_PAR_MINUTE, 2).label("minutes")
     requete = (
         select(Track.name, minutes)
@@ -31,7 +31,7 @@ def q3_morceaux_les_plus_longs(session: Session) -> list:
 
 
 def q4_morceaux_par_genre(session: Session) -> list:
-    """je compte les morceaux de chaque genre, du plus fourni au moins fourni"""
+    #je compte les morceaux de chaque genre, du plus fourni au moins fourni#
     nb_morceaux = func.count(Track.track_id).label("nb_morceaux")
     requete = (
         select(Genre.name, nb_morceaux)
@@ -45,13 +45,13 @@ def q4_morceaux_par_genre(session: Session) -> list:
 
 
 def q5_duree_moyenne(session: Session) -> float:
-    """je calcule la moyenne des durées puis je la convertis en minutes"""
+    #je calcule la moyenne des durées puis je la convertis en minutes#
     requete = select(func.avg(Track.milliseconds) / MS_PAR_MINUTE)
     return round(session.scalar(requete), 2)
 
 
 def q6_albums_de_queen(session: Session) -> list[Album]:
-    """je joins les albums à leur artiste pour filtrer sur « queen »"""
+    #je joins les albums à leur artiste pour filtrer sur « queen »#
     requete = (
         select(Album)
         .join(Album.artist)
@@ -62,7 +62,7 @@ def q6_albums_de_queen(session: Session) -> list[Album]:
 
 
 def q7_artistes_avec_le_plus_albums(session: Session) -> list:
-    """je compte les albums par artiste et je garde le top 10"""
+    #je compte les albums par artiste et je garde le top 10#
     nb_albums = func.count(Album.album_id).label("nb_albums")
     requete = (
         select(Artist.name, nb_albums)
@@ -75,7 +75,7 @@ def q7_artistes_avec_le_plus_albums(session: Session) -> list:
 
 
 def q8_albums_les_plus_longs(session: Session) -> list:
-    """je somme la durée des morceaux de chaque album et je garde les 5 plus longs"""
+    #je somme la durée des morceaux de chaque album et je garde les 5 plus longs#
     duree = func.round(func.sum(Track.milliseconds) / MS_PAR_MINUTE, 2).label("minutes")
     requete = (
         select(Album.title, duree)
@@ -88,7 +88,7 @@ def q8_albums_les_plus_longs(session: Session) -> list:
 
 
 def q9_nombre_morceaux_iron_maiden(session: Session) -> int:
-    """je remonte morceau -> album -> artiste pour compter les morceaux d'iron maiden"""
+    #je remonte morceau -> album -> artiste pour compter les morceaux d'IM
     requete = (
         select(func.count(Track.track_id))
         .join(Track.album)
@@ -99,7 +99,7 @@ def q9_nombre_morceaux_iron_maiden(session: Session) -> int:
 
 
 def q10_morceaux_brazilian_music(session: Session) -> list[str]:
-    """je passe par la table d'association pour lister les morceaux de la playlist"""
+    #table d'association pour lister les morceaux de la playlst
     requete = (
         select(Track.name)
         .join(Track.playlists)
@@ -110,7 +110,7 @@ def q10_morceaux_brazilian_music(session: Session) -> list[str]:
 
 
 def q11_genres_qui_rapportent_le_plus(session: Session) -> list:
-    """je calcule le revenu (prix x quantité) de chaque ligne et je le somme par genre"""
+    #je calcule le revenu
     revenu = func.round(
         func.sum(InvoiceLine.unit_price * InvoiceLine.quantity), 2
     ).label("revenu")
@@ -127,7 +127,7 @@ def q11_genres_qui_rapportent_le_plus(session: Session) -> list:
 
 
 def q12_artistes_qui_rapportent_le_plus(session: Session) -> list:
-    """même logique que la q11 mais je remonte jusqu'à l'artiste via l'album"""
+    # même logique que la q11 mais je remonte jusqu'à l'artiste via l'album
     revenu = func.round(
         func.sum(InvoiceLine.unit_price * InvoiceLine.quantity), 2
     ).label("revenu")

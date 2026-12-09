@@ -4,7 +4,7 @@ import questions as q
 
 def afficher(titre: str, resultat) -> None:
     # j'affiche un titre puis le résultat, ligne par ligne si c'est une liste
-    print(f"\n=== {titre} ===")
+    print(f"\n# {titre} ")
     if isinstance(resultat, list):
         for element in resultat:
             print(" ", element)
