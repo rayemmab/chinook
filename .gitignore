@@ -1,0 +1,19 @@
+# données du tp
+data/
+exercices.md
+
+# fichier d'explications personnel
+EXPLICATIONS.md
+
+# claude
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+
+# python
+.venv/
+__pycache__/
+*.pyc
+
+# base sqlite générée par le script
+chinook.db
