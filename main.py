@@ -3,7 +3,7 @@ import questions as q
 
 
 def afficher(titre: str, resultat) -> None:
-    """j'affiche un titre puis le résultat, ligne par ligne si c'est une liste"""
+    # j'affiche un titre puis le résultat, ligne par ligne si c'est une liste
     print(f"\n=== {titre} ===")
     if isinstance(resultat, list):
         for element in resultat:
@@ -32,6 +32,5 @@ def main() -> None:
         afficher("12. top 5 artistes par revenu", q.q12_artistes_qui_rapportent_le_plus(session))
 
 
-# je lance main uniquement si le fichier est exécuté directement, pas importé
 if __name__ == "__main__":
     main()
