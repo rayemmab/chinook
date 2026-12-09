@@ -18,5 +18,5 @@ __pycache__/
 # base sqlite générée par le script
 chinook.db
 
-# readme gardé en local uniquement
-README.md
+# readme détaillé gardé en local uniquement
+README_local.md
